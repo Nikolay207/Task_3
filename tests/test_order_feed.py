@@ -2,9 +2,7 @@ from pages.main_page import MainPage
 from pages.login_page import LoginPage
 from pages.feed_page import FeedPage
 from pages.account_page import AccountPage
-from locators import feed_locators, account_locators
 import allure
-
 
 @allure.feature('Лента заказов')
 class TestOrderFeed:
@@ -17,7 +15,7 @@ class TestOrderFeed:
         main.click_order_feed()
         main.wait_url_contains("/feed")
         feed.click_first_order()
-        assert main.check_element_is_displayed(feed_locators.ORDER_MODAL_NUMBER)
+        assert feed.is_order_modal_displayed(), "Не открылось окно с деталями заказа"
 
     @allure.title('Заказы из истории есть в ленте')
     def test_history_orders_visible_in_feed(self, driver, user_with_order):
@@ -30,13 +28,14 @@ class TestOrderFeed:
         login.login(user_with_order["email"], user_with_order["password"])
         assert main.is_user_logged_in(), "Не авторизовался"
         main.click_personal_account()
+        main.wait_url_contains("/account")
         account.go_to_order_history()
-        order_num = main.get_text_from_element(account_locators.HISTORY_ORDER_NUMBER)
+        order_num = account.get_history_order_number()
         main.click_order_feed()
         main.wait_url_contains("/feed")
         feed.click_first_order()
-        modal_num = main.get_text_from_element(feed_locators.ORDER_MODAL_NUMBER)
-        assert order_num in modal_num
+        modal_num = feed.get_modal_order_number()
+        assert order_num in modal_num, "Номера заказов не совпадают"
 
     @allure.title('Счётчик «Выполнено за все время» не уменьшается')
     def test_all_time_counter_not_decreases(self, driver):

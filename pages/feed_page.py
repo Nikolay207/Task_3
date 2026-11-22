@@ -28,3 +28,11 @@ class FeedPage(BasePage):
     def get_ready_orders(self):
         container = self.find_element_with_wait(feed_locators.READY_ORDERS_LIST)
         return [li.text for li in container.find_elements(By.XPATH, ".//li")]
+
+    @allure.step('Проверяем, что открылось окно с деталями заказа')
+    def is_order_modal_displayed(self):
+        return self.check_element_is_displayed(feed_locators.ORDER_MODAL_NUMBER)
+
+    @allure.step('Получаем номер заказа из модального окна')
+    def get_modal_order_number(self):
+        return self.get_text_from_element(feed_locators.ORDER_MODAL_NUMBER)

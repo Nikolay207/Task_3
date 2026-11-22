@@ -3,6 +3,7 @@ from pages.login_page import LoginPage
 from pages.recovery_page import RecoveryPage
 import allure
 
+
 @allure.feature('Восстановление пароля')
 class TestPasswordRecovery:
 
@@ -13,8 +14,7 @@ class TestPasswordRecovery:
         main_page.open_main()
         main_page.click_login_account()
         login_page.go_to_recovery()
-        login_page.wait_url_contains("/forgot-password")
-        assert "/forgot-password" in driver.current_url, "Не перешли на страницу восстановления пароля"
+        assert login_page.wait_url_contains("/forgot-password"), "Не перешли на страницу восстановления пароля"
 
     @allure.title('Ввод почты и клик по кнопке «Восстановить»')
     def test_enter_email_and_recover(self, driver, user):
@@ -26,8 +26,7 @@ class TestPasswordRecovery:
         login_page.go_to_recovery()
         recovery_page.enter_email(user["email"])
         recovery_page.click_recover()
-        recovery_page.wait_url_contains("/reset-password")
-        assert "/reset-password" in driver.current_url, "Не перешли на страницу сброса пароля"
+        assert recovery_page.wait_url_contains("/reset-password"), "Не перешли на страницу сброса пароля"
 
     @allure.title('Клик по кнопке показать/скрыть пароль подсвечивает поле')
     def test_toggle_password_visibility(self, driver, user):

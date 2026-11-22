@@ -14,4 +14,4 @@ class TestPersonalAccount:
         login_page.login(user["email"], user["password"])
         assert main_page.is_user_logged_in(), "Пользователь не авторизовался"
         main_page.click_personal_account()
-        assert "/account" in driver.current_url, "Не перешли в личный кабинет"
+        assert main_page.wait_url_contains("/account"), "Не перешли в личный кабинет"

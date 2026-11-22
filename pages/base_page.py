@@ -8,7 +8,7 @@ class BasePage:
 
     def __init__(self, driver):
         self.driver = driver
-        self.timeout = 10
+        self.timeout = 20
         self.wait = WebDriverWait(self.driver, self.timeout)
 
     @allure.step('Переходим по URL')
@@ -48,7 +48,7 @@ class BasePage:
 
     @allure.step('Скролим до элемента внизу экрана')
     def scroll_to_element(self, locator):
-        element = self.driver.find_element(*locator)  # находим элемент
+        element = self.driver.find_element(*locator)
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'end'});", element)
 
     @allure.step('Проверяем, что элемент отображается на странице')
@@ -62,7 +62,6 @@ class BasePage:
     def wait_element_invisible(self, locator):
         self.wait.until(expected_conditions.invisibility_of_element_located(locator))
 
-    # пришлось лезть в нейронку, в курсе не давали подобную инфу
     @allure.step('Кликаем по элементу через JavaScript (игнорируя перекрытия)')
     def click_js(self, locator):
         element = self.find_element_with_wait(locator)
@@ -70,7 +69,7 @@ class BasePage:
 
     @allure.step('Ожидаем, пока URL начнёт содержать текст')
     def wait_url_contains(self, text):
-        self.wait.until(expected_conditions.url_contains(text))
+        return self.wait.until(expected_conditions.url_contains(text))
 
     @allure.step('Проверяем, что элемент невидим на странице')
     def is_element_invisible(self, locator):

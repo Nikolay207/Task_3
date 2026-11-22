@@ -1,13 +1,13 @@
 from pages.base_page import BasePage
 from locators import main_locators
 import allure
-
+from urls import BASE_URL
 
 class MainPage(BasePage):
 
     @allure.step('Открываем главную страницу')
     def open_main(self):
-        self.go_to_url("https://qa-stellarburgers.education-services.ru/")
+        self.go_to_url(BASE_URL)
 
     @allure.step('Кликаем по кнопке "Личный Кабинет"')
     def click_personal_account(self):
@@ -47,3 +47,19 @@ class MainPage(BasePage):
     @allure.step('Нажимаем кнопку «Оформить заказ»')
     def click_make_order(self):
         self.click_js(main_locators.MAKE_ORDER_BUTTON)
+
+    @allure.step('Проверяем, что открылся конструктор')
+    def is_constructor_opened(self):
+        return self.check_element_is_displayed(main_locators.FIRST_INGREDIENT_CARD)
+
+    @allure.step('Проверяем, что открылось окно с деталями ингредиента')
+    def is_ingredient_modal_displayed(self):
+        return self.check_element_is_displayed(main_locators.INGREDIENT_MODAL_TITLE)
+
+    @allure.step('Проверяем, что окно с деталями ингредиента закрылось')
+    def is_ingredient_modal_closed(self):
+        return self.is_element_invisible(main_locators.INGREDIENT_MODAL_TITLE)
+
+    @allure.step('Проверяем, что кнопка «Оформить заказ» доступна')
+    def is_make_order_button_displayed(self):
+        return self.check_element_is_displayed(main_locators.MAKE_ORDER_BUTTON)
